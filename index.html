@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4c1d95">
+  <meta name="description" content="Bài học Hóa học 10 tương tác: Giải mã bảng tuần hoàn">
+  <title>Giải mã Bảng tuần hoàn | Hóa học 10</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand-mark">⚗</div>
+      <div class="hero-copy">
+        <p class="eyebrow">HÓA HỌC 10 · HỌC TẬP TƯƠNG TÁC</p>
+        <h1>Giải mã Bảng tuần hoàn</h1>
+        <p class="subtitle">Xem video – trả lời câu hỏi – chinh phục bài học</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><span>Na</span><span>Cl</span><span>Mg</span></div>
+    </header>
+
+    <section class="student-card" id="studentPanel">
+      <div>
+        <h2>👩‍🔬 Thông tin học sinh</h2>
+        <p>Nhập họ tên và lớp để bắt đầu. Không cần tài khoản.</p>
+      </div>
+      <form id="studentForm" class="student-form">
+        <label>Họ và tên<input id="studentName" name="studentName" autocomplete="name" maxlength="80" placeholder="Ví dụ: Nguyễn Văn An" required></label>
+        <label>Lớp<input id="studentClass" name="studentClass" maxlength="30" placeholder="Ví dụ: 10A1" required></label>
+        <button class="primary-btn" type="submit">Bắt đầu học <span>→</span></button>
+      </form>
+      <p class="form-error" id="formError" role="alert"></p>
+    </section>
+
+    <section class="lesson-layout" id="lessonPanel" hidden>
+      <div class="main-column">
+        <div class="video-card">
+          <div class="video-topline"><span class="live-dot"></span><span>BÀI GIẢNG VIDEO</span><span class="student-chip" id="studentChip"></span></div>
+          <div class="video-wrap" id="videoWrap">
+            <video id="lessonVideo" playsinline webkit-playsinline preload="metadata" disablepictureinpicture>
+              <source src="assets/lesson.mp4" type="video/mp4">
+              Trình duyệt của bạn không hỗ trợ phát video.
+            </video>
+            <div class="video-cover" id="videoCover">
+              <div class="play-emblem">▶</div>
+              <strong>Sẵn sàng khám phá?</strong>
+              <span>Nhấn nút bên dưới để phát bài giảng</span>
+            </div>
+            <div class="question-overlay" id="questionOverlay" hidden>
+              <div class="question-modal">
+                <div class="question-kicker"><span>⚡ KIỂM TRA KIẾN THỨC</span><span id="questionCounter">CÂU 1/7</span></div>
+                <h2 id="questionText"></h2>
+                <div class="answer-list" id="answerList"></div>
+                <p class="feedback" id="feedback" aria-live="polite">Chọn một đáp án để tiếp tục video.</p>
+              </div>
+            </div>
+          </div>
+          <div class="video-controls">
+            <button id="startVideoBtn" class="primary-btn" type="button">▶ Phát bài giảng</button>
+            <div class="control-note">Video sẽ tự dừng tại các câu hỏi. Bạn cần trả lời đúng để học tiếp.</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-heading"><div><h2>Tiến độ học tập</h2><p id="progressText">0/7 câu đã hoàn thành</p></div><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="milestones" id="milestones"></div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <div class="side-card stats-card">
+          <h2>📊 Kết quả của bạn</h2>
+          <div class="stat-grid">
+            <div class="stat"><strong id="correctCount">0</strong><span>Câu hoàn thành</span></div>
+            <div class="stat"><strong id="wrongCount">0</strong><span>Lượt trả lời sai</span></div>
+            <div class="stat wide"><strong id="elapsedTime">00:00</strong><span>Thời gian học</span></div>
+          </div>
+        </div>
+        <div class="side-card rules-card">
+          <h2>💡 Cách học</h2>
+          <ol>
+            <li>Xem video và chú ý nội dung.</li>
+            <li>Khi video dừng, đọc câu hỏi và chọn đáp án.</li>
+            <li>Trả lời đúng để tiếp tục bài học.</li>
+            <li>Nếu sai, nghe phản hồi và xem lại đoạn kiến thức.</li>
+          </ol>
+        </div>
+        <div class="side-card reminder-card"><span>🧪</span><div><strong>Học đến đâu, chắc đến đó!</strong><p>Không thể tua qua câu hỏi. Hãy tập trung quan sát video.</p></div></div>
+      </aside>
+    </section>
+
+    <section class="completion-card" id="completionPanel" hidden>
+      <div class="completion-icon">🏆</div>
+      <p class="eyebrow">HOÀN THÀNH BÀI HỌC</p>
+      <h2>Xuất sắc! Bạn đã giải mã thành công.</h2>
+      <p id="completionSummary"></p>
+      <div class="completion-actions"><button class="primary-btn" id="replayBtn" type="button">↻ Học lại bài này</button><span id="sendStatus">Đang gửi kết quả học tập…</span></div>
+    </section>
+
+    <footer>⚗ HỌC HÓA HỌC THẬT VUI · CHỦ ĐỘNG KHÁM PHÁ · TỰ TIN CHINH PHỤC</footer>
+  </main>
+  <audio id="correctAudio" preload="auto" src="assets/correct.mp3"></audio>
+  <audio id="wrongAudio" preload="auto" src="assets/wrong.wav"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
